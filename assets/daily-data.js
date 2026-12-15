@@ -565,8 +565,14 @@ window.JAPAN_DAILY = [
       [
         "Aldea a pie",
         "walking",
-        "Shirakawago Bus Terminal|Wada House, Shirakawa|Shiroyama Viewpoint, Shirakawago",
-        "Pasead por Ogimachi. Subid al mirador solo si el acceso está abierto y seguro con nieve."
+        "Shirakawago Bus Terminal|Wada House, Shirakawa",
+        "Pasead por Ogimachi y visitad la casa Wada si está abierta. La ruta a pie se queda en el pueblo."
+      ],
+      [
+        "Mirador opcional · en lanzadera",
+        "place",
+        "Shiroyama Viewpoint, Shirakawago",
+        "El sendero al mirador cierra en invierno. Si la lanzadera está operativa, consultad el mapa oficial para localizar la parada y comprobad allí la última vuelta. Si no circula por la nieve, quedaos en el pueblo."
       ],
       [
         "Bus de vuelta",
@@ -588,6 +594,10 @@ window.JAPAN_DAILY = [
       [
         "Nōhi Bus · Shirakawa-go",
         "https://www.nouhibus.co.jp/highwaybus/toyama_en/"
+      ],
+      [
+        "Asociación de Shirakawa-go · mapa del pueblo y lanzadera",
+        "https://shirakawa-go.gr.jp/download/"
       ]
     ],
     ""
