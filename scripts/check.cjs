@@ -62,12 +62,18 @@ assert.equal(window.JapanToday.targetDate(new Date('2027-02-01T00:00:00Z')),'202
 assert.equal(window.JapanToday.flex.length,days.length);
 assert(window.JapanLogistics.pending.some(x=>x[0]==='2027-01-10'));
 assert(window.JapanLogistics.pending.some(x=>x[0]==='2027-01-21'));
-for(const [d,needle] of [['2027-01-13','Kioto'],['2027-01-15','Takayama']]){
-  const route=days.find(x=>x[0]===d)[4].filter(x=>x[1]==='transit');
-  assert.equal(route.length,2);
-  assert(route[0][2].endsWith('Nagoya Station, Nagoya'));
-  assert(route[1][2].startsWith('Nagoya Station, Nagoya'));
-}
+const day13=days.find(x=>x[0]==='2027-01-13');
+const direct=day13[4].filter(x=>x[1]==='transit');
+assert.equal(direct.length,1);
+assert.deepEqual(direct[0][2].split('|'),['Kyoto Station, Kyoto','Takayama Station, Gifu']);
+assert.match(direct[0][3],/08:31 → 12:14.*andén 0/);
+const hidaCard=window.JapanOfflineCard.build(day13,'');
+assert.match(hidaCard,/Hida 25/);
+assert.match(hidaCard,/Vía Nagoya/);
+const day15=days.find(x=>x[0]==='2027-01-15')[4].filter(x=>x[1]==='transit');
+assert.equal(day15.length,2);
+assert(day15[0][2].endsWith('Nagoya Station, Nagoya'));
+assert(day15[1][2].startsWith('Nagoya Station, Nagoya'));
 for(const day of days){
   const html=window.JapanOfflineCard.build(day,'<test>');
   assert(html.includes('Ficha sin conexión') && html.includes('Dónde dormimos'));

@@ -71,7 +71,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '../.qa/node_modul
     }
     for(const width of [320,1440]){
       await page.setViewportSize({width,height:844});
-      for(const date of ['2026-12-30','2027-01-05','2027-01-09','2027-01-14','2027-01-15','2027-01-21']){
+      for(const date of ['2026-12-30','2027-01-05','2027-01-09','2027-01-13','2027-01-14','2027-01-15','2027-01-21']){
         await visit('dias/'+date);
         await page.locator('#day-'+date).waitFor();
         assert(await page.locator('a.jd-map').count()>0,date);
@@ -80,6 +80,12 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '../.qa/node_modul
         assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)),date+' at '+width);
       }
     }
+    await visit('dias/2027-01-13');
+    const hida = page.locator('#day-2027-01-13');
+    await hida.waitFor();
+    assert.match(await hida.locator('.jd-leg').first().innerText(),/Hida 25/);
+    assert.match(await hida.locator('.jd-leg').first().innerText(),/08:31 → 12:14/);
+    assert.match(await page.locator('.jp-logistics').innerText(),/Vía Nagoya/);
     await page.goto(base+'#dias/2027-01-15');
     await page.locator('#day-2027-01-15').waitFor();
     assert.match(await page.locator('.jp-logistics').innerText(),/Nagoya/);

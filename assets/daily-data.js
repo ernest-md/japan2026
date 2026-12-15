@@ -520,16 +520,10 @@ window.JAPAN_DAILY = [
     "takayama",
     [
       [
-        "Tren 1 · Kioto → Nagoya",
+        "Tren directo · Hida 25",
         "transit",
-        "Kyoto Station, Kyoto|Nagoya Station, Nagoya",
-        "Shinkansen Tōkaidō. Comprobad el horario y el margen para el transbordo en Nagoya."
-      ],
-      [
-        "Tren 2 · Nagoya → Takayama",
-        "transit",
-        "Nagoya Station, Nagoya|Takayama Station, Gifu",
-        "Limited Express Hida. Comprobad la conexión con el Shinkansen y reservad asiento si procede."
+        "Kyoto Station, Kyoto|Takayama Station, Gifu",
+        "08:31 → 12:14 (hora de Japón). Salida de Kioto por el andén 0 de JR convencional. No hay que cambiar de tren en Gifu."
       ],
       [
         "Tarde",
@@ -546,6 +540,10 @@ window.JAPAN_DAILY = [
       [
         "Japonismo · Takayama",
         "https://japonismo.substack.com/p/okonomiyaki-sawara-y-nuevas-guias"
+      ],
+      [
+        "JR West · horario del Hida 25",
+        "https://timetable.jr-odekake.net/train-timetable/76861?date=20270113"
       ],
       [
         "JNTO · tren Hida vía Nagoya",

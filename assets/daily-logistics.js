@@ -14,7 +14,10 @@ window.JapanLogistics=(()=>{
     '2027-01-09':[['Traslado','Kioto → JR Uji → JR Nara → Osaka','Buscad JR Uji y JR Nara en la ida; para la salida hacia Osaka la propuesta parte de Kintetsu Nara. Son estaciones distintas.']],
     '2027-01-10':[['Confirmar','Noche del 10 de enero','El documento no indica dónde dormís. Kioto es la base sugerida.']],
     '2027-01-11':[['Confirmar','Kimono y ceremonia del té','Comprobad la ubicación del local, la hora y si el kimono está incluido antes de ordenar las paradas.']],
-    '2027-01-13':[['Traslado','Cambio de tren en Nagoya','Shinkansen Tōkaidō desde Kioto; en Nagoya, cambio al Limited Express Hida hacia Takayama.',s]],
+    '2027-01-13':[
+      ['Traslado','Hida 25 directo · 08:31 → 12:14','En JR West, buscad HIDA, Kyoto → Takayama, 13 de enero. El horario está publicado; comprobad plazas y precio antes de comprar.','https://www.westjr.co.jp/travel-information/en/tickets-passes/route-search/'],
+      ['Alternativa','Vía Nagoya','Si el directo no os encaja o ya tenéis billetes, mantened el Shinkansen Tōkaidō Kioto → Nagoya y el Hida Nagoya → Takayama. Dejad margen para el transbordo.',s]
+    ],
     '2027-01-14':[['Confirmar','Autobuses de Shirakawa-go','Comprobad la ida y la vuelta entre Takayama Nōhi Bus Center y Shirakawago Bus Terminal; algunas salidas requieren reserva.',n]],
     '2027-01-15':[['Traslado','Cambio de tren en Nagoya','Limited Express Hida desde Takayama; en Nagoya, cambio al Shinkansen Tōkaidō hacia Tokio.',s]],
     '2027-01-16':[['Confirmar','Shibuya Sky · opcional','Si queréis el mirador, comprobad la fecha y franja de entrada.','https://www.shibuya-scramble-square.com/sky/ticket/']],
