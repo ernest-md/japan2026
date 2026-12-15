@@ -16,7 +16,9 @@ Abre http://localhost:8080. No hay que compilar ni instalar dependencias para ut
 - Alternativas en la agenda para las visitas flexibles.
 - Agenda de 23 días: horarios, fotografías, lugares y enlaces a Google Maps.
 - Enlaces entre paradas para consultar los recorridos y transportes reales.
-- Selector de fecha y navegación entre días.
+- Selector de fecha, acceso al día actual de Japón y avance entre tramos guardado solo en el navegador.
+- Traslados y pendientes por día; checklist de revisión en Preparativos.
+- Fichas diarias HTML descargables, imprimibles y legibles sin conexión. La web y Google Maps sí requieren conexión.
 - Favoritos y lugares visitados.
 - Notas por día.
 - Alojamiento y enlaces de hotel editables.

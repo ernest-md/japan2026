@@ -54,3 +54,24 @@ for(let i=0;i<days.length;i++){
   }
 }
 console.log('PASS: each day has locally available photos and all stops have map positions.');
+global.document={addEventListener(){}};
+for(const file of ['daily-today','daily-logistics','offline-card'])require('../assets/'+file);
+assert.equal(window.JapanToday.targetDate(new Date('2027-01-08T15:05:00Z')),'2027-01-09');
+assert.equal(window.JapanToday.targetDate(new Date('2026-12-01T00:00:00Z')),'2026-12-30');
+assert.equal(window.JapanToday.targetDate(new Date('2027-02-01T00:00:00Z')),'2027-01-21');
+assert.equal(window.JapanToday.flex.length,days.length);
+assert(window.JapanLogistics.pending.some(x=>x[0]==='2027-01-10'));
+assert(window.JapanLogistics.pending.some(x=>x[0]==='2027-01-21'));
+for(const [d,needle] of [['2027-01-13','Kioto'],['2027-01-15','Takayama']]){
+  const route=days.find(x=>x[0]===d)[4].filter(x=>x[1]==='transit');
+  assert.equal(route.length,2);
+  assert(route[0][2].endsWith('Nagoya Station, Nagoya'));
+  assert(route[1][2].startsWith('Nagoya Station, Nagoya'));
+}
+for(const day of days){
+  const html=window.JapanOfflineCard.build(day,'<test>');
+  assert(html.includes('Ficha sin conexión') && html.includes('Dónde dormimos'));
+  assert(html.includes('lang="ja"') && html.includes('&lt;test&gt;'));
+  assert(!html.includes('<test>') && !/<(?:script|link|img|iframe)\b/i.test(html));
+}
+console.log('PASS: Japan time, 23 compact plans and offline files, key pending checks and Nagoya transfers.');

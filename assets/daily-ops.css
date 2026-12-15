@@ -1,0 +1,23 @@
+.jp-quick,.jp-logistics,.jp-offline{border:1px solid #dfe6dc;border-radius:12px;padding:clamp(11px,2.4vw,18px);margin:0 0 17px;background:#f4f7f0}
+.jp-quick-top,.jp-progress-foot,.jp-actions,.jp-offline{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px}
+.jp-quick-top,.jp-progress-foot,.jp-offline{justify-content:space-between}
+.jp-quick-top h3,.jp-logistics h3{margin:0;font:700 clamp(1.25rem,3vw,1.52rem)/1.13 system-ui,sans-serif}
+.jp-soft{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:white;color:#274d40;border:1px solid #aeb8a9;border-radius:8px;padding:5px 11px;text-align:center;text-decoration:none;font:650 .84rem/1.3 system-ui,sans-serif;cursor:pointer}
+.jp-soft:hover{background:#e8eee4}
+.jp-current{margin:12px 0 7px}.jp-current span{display:block;color:#405047;margin-top:3px}
+.jp-flex,.jp-airport{background:#fffaf0;border-left:3px solid #b58051;color:#543d2e;border-radius:4px;padding:9px 10px;margin:12px 0 6px}
+.jp-progress-foot{color:#4b5e53;font-size:.81rem;margin-top:5px}
+.jp-offline{padding-block:8px;background:#fffefa}
+.jp-offline small{color:#4b5e53}
+.jp-logistics{background:#eef2f6}
+.jp-logistics ul{padding:0;list-style:none;margin:10px 0 0}
+.jp-logistics li{display:flex;gap:5px 10px;padding:9px 0;align-items:start;border-top:1px solid #d4dfe8}
+.jp-logistics li p{margin:0;color:#3d4d59}
+.jp-logistics li a{color:#284e75;text-underline-offset:2px}
+.jp-logistics .jp-pill{display:inline-flex;min-width:72px;justify-content:center;background:#dce7f1;border-radius:20px;padding:3px 7px;text-transform:uppercase;font:700 .65rem/1.3 system-ui,sans-serif;color:#243f58}
+.jp-logistics .jp-pill[data-kind="Confirmar"]{background:#f4e3c9;color:#643e1e}
+.jp-logistics .jp-pending-date{color:#324e63;min-width:82px;font-weight:650;font-size:.9rem}
+.jp-pending{margin-top:16px}
+@media(max-width:440px){.jp-quick-top a{margin-top:2px}.jp-logistics li{flex-wrap:wrap}.jp-logistics li p{flex-basis:100%}.jp-soft{padding-inline:7px}}
+.jp-logistics .jp-check{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:.84rem;color:#32454e}
+.jp-logistics .jp-check input{width:17px;height:17px;accent-color:#345749}

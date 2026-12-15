@@ -520,10 +520,16 @@ window.JAPAN_DAILY = [
     "takayama",
     [
       [
-        "Traslado",
+        "Tren 1 · Kioto → Nagoya",
         "transit",
-        "Kyoto Station, Kyoto|Takayama Station, Gifu",
-        "Shinkansen a Nagoya y Limited Express Hida. Consultad el enlace y reservad asientos si procede."
+        "Kyoto Station, Kyoto|Nagoya Station, Nagoya",
+        "Shinkansen Tōkaidō. Comprobad el horario y el margen para el transbordo en Nagoya."
+      ],
+      [
+        "Tren 2 · Nagoya → Takayama",
+        "transit",
+        "Nagoya Station, Nagoya|Takayama Station, Gifu",
+        "Limited Express Hida. Comprobad la conexión con el Shinkansen y reservad asiento si procede."
       ],
       [
         "Tarde",
@@ -540,6 +546,14 @@ window.JAPAN_DAILY = [
       [
         "Japonismo · Takayama",
         "https://japonismo.substack.com/p/okonomiyaki-sawara-y-nuevas-guias"
+      ],
+      [
+        "JNTO · tren Hida vía Nagoya",
+        "https://faq.japan-travel.jnto.go.jp/en/itineraries/the-three-star-road-nagoya-takayama-and-kanazawa/"
+      ],
+      [
+        "SmartEX · Shinkansen Tōkaidō",
+        "https://smart-ex.jp/en/"
       ]
     ],
     ""
@@ -615,16 +629,30 @@ window.JAPAN_DAILY = [
         "Haced solo las visitas que queden pendientes. Dejad margen para recoger equipaje."
       ],
       [
-        "Traslado",
+        "Tren 1 · Takayama → Nagoya",
         "transit",
-        "Takayama Station, Gifu|Tokyo Station, Tokyo",
-        "Limited Express Hida hasta Nagoya y Shinkansen a Tokio. Tarde de traslado y llegada."
+        "Takayama Station, Gifu|Nagoya Station, Nagoya",
+        "Limited Express Hida. Dejad margen para el transbordo en Nagoya."
+      ],
+      [
+        "Tren 2 · Nagoya → Tokio",
+        "transit",
+        "Nagoya Station, Nagoya|Tokyo Station, Tokyo",
+        "Shinkansen Tōkaidō. Comprobad el horario y la estación de llegada de vuestro billete."
       ]
     ],
     [
       [
         "Hida Takayama · mercados matinales",
         "https://www.hida.jp/english/touristattractions/takayamacity/historyandculture/4000162.html"
+      ],
+      [
+        "JNTO · tren Hida vía Nagoya",
+        "https://faq.japan-travel.jnto.go.jp/en/itineraries/the-three-star-road-nagoya-takayama-and-kanazawa/"
+      ],
+      [
+        "SmartEX · Shinkansen Tōkaidō",
+        "https://smart-ex.jp/en/"
       ]
     ],
     ""

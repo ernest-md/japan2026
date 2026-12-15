@@ -34,7 +34,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '../.qa/node_modul
     await visit('dias/2027-01-09');
     const day = page.locator('#day-2027-01-09');
     assert.match(await day.locator('.jd-sleep').innerText(), /Osaka/);
-    const routes=await day.locator('a.jd-map').evaluateAll(as=>as.map(a=>a.href));
+    const routes=await day.locator('.jd-leg a.jd-map').evaluateAll(as=>as.map(a=>a.href));
     assert.equal(routes.length,5);
     assert(routes.every(h=>new URL(h).hostname==='www.google.com'));
     await day.getByText('Notas del día').click();
@@ -80,6 +80,15 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '../.qa/node_modul
         assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)),date+' at '+width);
       }
     }
+    await page.goto(base+'#dias/2027-01-15');
+    await page.locator('#day-2027-01-15').waitFor();
+    assert.match(await page.locator('.jp-logistics').innerText(),/Nagoya/);
+    const quick=page.locator('.jp-current');
+    const before=await quick.innerText();
+    await page.getByRole('button',{name:'Marcar tramo hecho'}).click();
+    assert.notEqual(await quick.innerText(),before);
+    await page.getByRole('button',{name:'Deshacer último'}).click();
+    assert.equal(await quick.innerText(),before);
     assert.deepEqual(errors, []);
     console.log('PASS: home, agenda, map, local notes and hotels, downloads and mobile layout.');
   } finally {

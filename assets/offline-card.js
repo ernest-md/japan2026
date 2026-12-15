@@ -1,0 +1,31 @@
+(()=>{
+const jp={'Kansai International Airport':'関西国際空港','Nankai Namba Station':'南海なんば駅','Hozenji Temple':'法善寺','Dotonbori Glico Sign':'道頓堀グリコサイン','Shinsaibashi-suji Shopping Street':'心斎橋筋商店街','Amerikamura':'アメリカ村','Sumiyoshi Taisha':'住吉大社','Imamiya Ebisu Shrine':'今宮戎神社','Tsutenkaku':'通天閣','Isshinji Temple':'一心寺','Tennoji Park':'天王寺公園','Abeno Harukas':'あべのハルカス','Shitennoji Temple':'四天王寺','Osaka Castle Park':'大阪城公園','Osaka Tenmangu Shrine':'大阪天満宮','Nakanoshima Park':'中之島公園','Umeda Sky Building':'梅田スカイビル','Namba Yasaka Jinja':'難波八阪神社','Namba Parks':'なんばパークス','Kuromon Ichiba Market':'黒門市場','Osaka Station':'大阪駅','Universal Studios Japan':'ユニバーサル・スタジオ・ジャパン','Kinosaki Onsen Station':'城崎温泉駅','Yanagi-yu':'柳湯','Ichino-yu':'一の湯','Goshono-yu':'御所の湯','Kinosaki Onsen Ropeway':'城崎温泉ロープウェイ','Himeji Station':'姫路駅','Himeji Castle':'姫路城','Koko-en Garden':'好古園','Hiroshima Station':'広島駅','Miyajima Ferry Terminal':'宮島桟橋','Itsukushima Jinja':'嚴島神社','Daishoin Temple':'大聖院','Atomic Bomb Dome':'原爆ドーム','Peace Memorial Park':'平和記念公園','Hiroshima Peace Memorial Museum':'広島平和記念資料館','Kyoto Station':'京都駅','JR Uji Station':'JR宇治駅','Byodoin Temple':'平等院','JR Nara Station':'JR奈良駅','Nara Park':'奈良公園','Todaiji Temple':'東大寺','Kasuga Taisha':'春日大社','Kintetsu Nara Station':'近鉄奈良駅','Kinkakuji Temple':'金閣寺','Ryoanji Temple':'龍安寺','Ninnaji Temple':'仁和寺','Kitano Tenmangu Shrine':'北野天満宮','Nijo Castle':'二条城','Kyoto Imperial Palace':'京都御所','Fushimi Inari Taisha':'伏見稲荷大社','Tofukuji Temple':'東福寺','Nishiki Market':'錦市場','Ginkakuji Temple':'銀閣寺',"Philosopher's Path":'哲学の道','Nanzenji Temple':'南禅寺','Pontocho Alley':'先斗町','Saga-Arashiyama Station':'嵯峨嵐山駅','Arashiyama Bamboo Grove':'竹林の小径','Tenryuji Temple':'天龍寺','Kiyomizu-dera':'清水寺','Sannenzaka':'産寧坂','Ninenzaka':'二寧坂','Yasaka Shrine':'八坂神社','Gion Shirakawa':'祇園白川','Takayama Station':'高山駅','Takayama Jinya':'高山陣屋','Sanmachi Suji':'さんまち通り','Hida Kokubunji Temple':'飛騨国分寺','Miyagawa Morning Market':'宮川朝市','Takayama Nohi Bus Center':'高山濃飛バスセンター','Shirakawago Bus Terminal':'白川郷バスターミナル','Wada House':'和田家','Shiroyama Viewpoint':'荻町城跡展望台','Tokyo Station':'東京駅','Nagoya Station':'名古屋駅','Harajuku Station':'原宿駅','Meiji Jingu':'明治神宮','Takeshita Street':'竹下通り','Shibuya Scramble Crossing':'渋谷スクランブル交差点','Akihabara Station Electric Town Exit':'秋葉原駅 電気街口','Toyosu Market':'豊洲市場','teamLab Planets TOKYO':'チームラボプラネッツ TOKYO · 東京都江東区豊洲6丁目1-16','Shin-Toyosu Station':'新豊洲駅','Daiba Station':'台場駅','Odaiba Marine Park':'お台場海浜公園','Shimbashi Station':'新橋駅','Ikebukuro Station East Exit':'池袋駅 東口','Sunshine City':'サンシャインシティ','Pokémon Center MEGA TOKYO':'ポケモンセンターメガトウキョー','Asakusa Station':'浅草駅','Kaminarimon Gate':'雷門','Nakamise Shopping Street':'仲見世通り','Senso-ji':'浅草寺','Nakano Station':'中野駅','Nakano Broadway':'中野ブロードウェイ','Tokyo Station Marunouchi Central Exit':'東京駅 丸の内中央口','Tokyo Character Street':'東京キャラクターストリート','Haneda Airport':'羽田空港','Narita International Airport':'成田国際空港'};
+const labels={walking:'A pie',transit:'Transporte público',driving:'En coche',place:'Ubicación'};
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const style='html{color:#172321;background:#f4f6f5;font:16px/1.5 system-ui,sans-serif}body{max-width:680px;margin:auto;padding:20px;box-sizing:border-box}main{background:white;border:1px solid #d5dfd9;border-radius:12px;padding:22px}h1{font-size:1.75rem;line-height:1.15;margin:.3em 0}h2{font-size:1.1rem;margin:0}section{border-top:1px solid #d5dfd9;padding:12px 0;break-inside:avoid}ul{padding-left:1.25em;margin:4px 0}p{margin:.5em 0}.meta,small{color:#3f5650}.night,.notice{padding:9px 11px;background:#edf3ef}.notice{background:#fff0d9}.jp{display:block;color:#354b45}@media print{html{background:white;font-size:11pt}body{max-width:none;padding:0}main{border:0;padding:0}}';
+function build(day,hotel=''){
+  const [iso,title,sleep,,legs,,warning]=day;
+  const date=new Intl.DateTimeFormat('es-ES',{dateStyle:'full',timeZone:'UTC'}).format(new Date(iso+'T00:00:00Z'));
+  const sections=legs.map(([label,mode,list,note],i)=>'<section><h2>'+String(i+1).padStart(2,'0')+'. '+e(label)+'</h2><small>'+e(labels[mode]||mode)+'</small><ul>'+list.split('|').map(raw=>{
+    const stop=raw.replace(/^:/,'');const name=stop.split(',')[0];
+    return '<li>'+e(stop)+(jp[name]?'<span class="jp" lang="ja">'+e(jp[name])+'</span>':'')+'</li>';
+  }).join('')+'</ul>'+(note?'<p>'+e(note)+'</p>':'')+'</section>').join('');
+  const i=window.JAPAN_DAILY?.findIndex(d=>d[0]===iso);
+  const flex=window.JapanToday?.flex[i];
+  const ops=window.JapanLogistics?.days[iso]||[];
+  const logistics=ops.length?'<section><h2>Traslados y reservas</h2><ul>'+ops.map(([kind,t,detail])=>'<li><strong>'+e(kind+' · '+t)+':</strong> '+e(detail)+'</li>').join('')+'</ul></section>':'';
+  return '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+e(date+' · '+title)+'</title><style>'+style+'</style><body><main><p class="meta">Japón · Ficha sin conexión · '+e(date)+'</p><h1>'+e(title)+'</h1><p class="night"><strong>Dónde dormimos:</strong> '+e(sleep||'Sin alojamiento en Japón · vuelo de vuelta')+(hotel?'<br>'+e(hotel):'')+'</p>'+
+    (warning?'<p class="notice">'+e(warning)+'</p>':'')+(flex?'<p class="notice"><strong>Si vais justos:</strong> '+e(flex)+'</p>':'')+logistics+sections+
+    '<p class="meta"><small>Los nombres en japonés sirven para preguntar o enseñar la pantalla. Horarios y reservas no se comprueban sin conexión. Puedes imprimir esta ficha o guardarla como PDF desde el navegador.</small></p></main></body></html>';
+}
+window.JapanOfflineCard={build};
+if(typeof document==='undefined')return;
+document.addEventListener('click',ev=>{
+  const button=ev.target.closest?.('[data-offline-day]');if(!button)return;
+  const day=window.JAPAN_DAILY.find(d=>d[0]===button.dataset.offlineDay);if(!day)return;
+  const hotel=(button.closest('.jd-day')?.querySelector('.jd-hotel')?.textContent||'').trim();
+  const url=URL.createObjectURL(new Blob([build(day,hotel)],{type:'text/html;charset=utf-8'}));
+  const a=Object.assign(document.createElement('a'),{href:url,download:'japon-'+day[0]+'.html'});
+  document.body.append(a);a.click();a.remove();window.setTimeout(()=>URL.revokeObjectURL(url),30_000);
+});
+})();

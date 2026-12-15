@@ -78,6 +78,7 @@ window.JAPAN_DAILY_POINTS = {
   "Ninenzaka":"ninenzaka",
   "Yasaka Shrine":"yasaka",
   "Gion Shirakawa":[35.0053,135.7747],
+  "Nagoya Station":[35.1709,136.8815],
   "Takayama Station":"takayamastation",
   "Takayama Jinya":"jinya",
   "Sanmachi Suji":"sanmachi",
