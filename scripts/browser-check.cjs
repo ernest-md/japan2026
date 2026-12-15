@@ -71,7 +71,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '../.qa/node_modul
     }
     for(const width of [320,1440]){
       await page.setViewportSize({width,height:844});
-      for(const date of ['2026-12-30','2027-01-05','2027-01-09','2027-01-13','2027-01-14','2027-01-15','2027-01-21']){
+      for(const date of ['2026-12-30','2027-01-05','2027-01-09','2027-01-13','2027-01-14','2027-01-15','2027-01-18','2027-01-21']){
         await visit('dias/'+date);
         await page.locator('#day-'+date).waitFor();
         assert(await page.locator('a.jd-map').count()>0,date);
@@ -80,6 +80,14 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '../.qa/node_modul
         assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)),date+' at '+width);
       }
     }
+    await visit('dias/2027-01-18');
+    const odaiba=page.locator('#day-2027-01-18');
+    await odaiba.waitFor();
+    assert.match(await odaiba.locator('.jd-leg').nth(2).innerText(),/Daiba 1-chōme/);
+    const bayUrl=new URL(await odaiba.locator('.jd-leg').nth(2).locator('a.jd-map').getAttribute('href'));
+    assert.equal(bayUrl.searchParams.get('waypoints').split('|').length,3);
+    assert.match(bayUrl.searchParams.get('waypoints'),/DECKS/);
+    assert.match(await odaiba.locator('.jp-logistics').innerText(),/DiverCity.*18 y 19 de enero/);
     await visit('dias/2027-01-13');
     const hida = page.locator('#day-2027-01-13');
     await hida.waitFor();

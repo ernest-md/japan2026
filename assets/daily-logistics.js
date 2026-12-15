@@ -21,7 +21,9 @@ window.JapanLogistics=(()=>{
     '2027-01-14':[['Confirmar','Autobuses de Shirakawa-go','Comprobad la ida y la vuelta entre Takayama Nōhi Bus Center y Shirakawago Bus Terminal; algunas salidas requieren reserva.',n]],
     '2027-01-15':[['Traslado','Cambio de tren en Nagoya','Limited Express Hida desde Takayama; en Nagoya, cambio al Shinkansen Tōkaidō hacia Tokio.',s]],
     '2027-01-16':[['Confirmar','Shibuya Sky · opcional','Si queréis el mirador, comprobad la fecha y franja de entrada.','https://www.shibuya-scramble-square.com/sky/ticket/']],
-    '2027-01-18':[['Confirmar','teamLab Planets','Comprobad la hora del billete y el acceso desde Shin-Toyosu antes de ordenar Toyosu y Odaiba.','https://teamlab-planets.com/en/guide/access_method/']],
+    '2027-01-18':[['Confirmar','teamLab Planets','Comprobad la hora del billete y el acceso desde Shin-Toyosu antes de ordenar Toyosu y Odaiba.','https://teamlab-planets.com/en/guide/access_method/'],
+      ['Cierre','DiverCity · 18 y 19 de enero','El centro comercial cierra ambos días. No contéis con Gundam Base ni Mugiwara allí.','https://mitsui-shopping-park.com/divercity-tokyo/hour/index.html'],
+      ['Traslado','Rainbow Bridge · cruzad en Yurikamome','La pasarela cierra el tercer lunes de cada mes. El tren va de Odaiba-kaihinkoen a Shimbashi.','https://www.city.minato.tokyo.jp/easyjp/en/about/sightseeing/shibaura-konan.html']],
     '2027-01-20':[['Confirmar','ONE PIECE BASE SHOP · opcional','Mantened Asakusa y Nakano como plan base. Añadid Shinjuku solo si confirmáis el acceso.','https://baseshop.onepiece-base.com/en']],
     '2027-01-21':[['Confirmar','Aeropuerto de vuelta','Mirad el código (HND o NRT) y la terminal en el billete antes de elegir el traslado. No está indicado en la propuesta.']]
   };

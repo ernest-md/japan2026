@@ -20,7 +20,7 @@ window.JapanToday = (() => {
     'Una vuelta corta por el mercado si queda margen; lo importante hoy es llegar a Tokio.',
     'Mantened la franja de Shibuya Sky si la reservasteis. Omotesandō o Miyashita son fáciles de acortar.',
     'Elegid dos o tres tiendas que os hagan más ilusión; no hace falta recorrerlas todas.',
-    'Priorizad la hora de teamLab y el Gundam. Si hace frío, volved por Yurikamome sin alargar el paseo.',
+    'Priorizad la hora de teamLab. Si se hace tarde, saltad la parada en DECKS y volved en Yurikamome.',
     'Pokémon Center primero. Animate o el mirador son intercambiables según colas y ganas.',
     'Sin entrada del BASE SHOP, quedaos con Sensō-ji y Nakano. No crucéis la ciudad solo para probar suerte.',
     'Primero confirmad aeropuerto y terminal. Las compras son opcionales; dejad margen para recoger maletas.'

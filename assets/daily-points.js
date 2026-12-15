@@ -112,7 +112,7 @@ window.JAPAN_DAILY_POINTS = {
   "teamLab Planets TOKYO":"teamlab",
   "Shin-Toyosu Station":[35.6486,139.7884],
   "Daiba Station":[35.6258,139.7711],
-  "Unicorn Gundam Statue":"gundam",
+  "DECKS Tokyo Beach":"decks",
   "Odaiba Statue of Liberty":[35.6279,139.7717],
   "Odaiba Marine Park":"odaiba",
   "Odaiba-kaihinkoen Station":[35.6297,139.7787],

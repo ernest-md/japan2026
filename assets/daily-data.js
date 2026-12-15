@@ -741,13 +741,14 @@ window.JAPAN_DAILY = [
       [
         "Paseo por la bahía",
         "walking",
-        "Daiba Station, Tokyo|Unicorn Gundam Statue, DiverCity Tokyo Plaza|Odaiba Statue of Liberty, Tokyo|Odaiba Marine Park, Tokyo",
-        "Foto del Gundam y del Rainbow Bridge desde el paseo. Con viento o frío, volved por Yurikamome en vez de cruzar andando."
+        "Daiba Station, Tokyo|Odaiba Statue of Liberty, Tokyo|Odaiba Marine Park, Tokyo|DECKS Tokyo Beach, Tokyo|Odaiba-kaihinkoen Station, Tokyo",
+        "Foto del Rainbow Bridge desde la orilla. Si os apetece una parada a cubierto, entrad en la calle retro Daiba 1-chōme, en el 4F de Seaside Mall (DECKS)."
       ],
       [
-        "Vuelta por el Rainbow Bridge",
+        "Vuelta en Yurikamome",
         "transit",
-        "Odaiba-kaihinkoen Station, Tokyo|Shimbashi Station, Tokyo"
+        "Odaiba-kaihinkoen Station, Tokyo|Shimbashi Station, Tokyo",
+        "El paseo peatonal del Rainbow Bridge cierra ese lunes; cruzad en tren."
       ]
     ],
     [
@@ -762,7 +763,8 @@ window.JAPAN_DAILY = [
       [
         "Japonismo · Odaiba",
         "https://japonismo.com/blog/viaje-a-japon-odaiba-la-isla-artificial-de-tokio"
-      ]
+      ],
+      ["DECKS · calle retro de Daiba","https://www.odaiba-decks.com/special/detail/daiba1chome"]
     ],
     ""
   ],

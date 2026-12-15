@@ -62,6 +62,12 @@ assert.equal(window.JapanToday.targetDate(new Date('2027-02-01T00:00:00Z')),'202
 assert.equal(window.JapanToday.flex.length,days.length);
 assert(window.JapanLogistics.pending.some(x=>x[0]==='2027-01-10'));
 assert(window.JapanLogistics.pending.some(x=>x[0]==='2027-01-21'));
+const odaiba=days.find(x=>x[0]==='2027-01-18');
+assert.match(odaiba[4][0][2],/Toyosu Market.*teamLab/);
+assert.match(odaiba[4][2][2],/Daiba Station.*Statue of Liberty.*Marine Park.*DECKS.*Odaiba-kaihinkoen/);
+assert(!JSON.stringify(odaiba[4]).includes('DiverCity'));
+assert.match(window.JapanOfflineCard.build(odaiba),/デックス東京ビーチ/);
+assert.match(window.JapanOfflineCard.build(odaiba),/pasarela cierra/);
 const day13=days.find(x=>x[0]==='2027-01-13');
 const direct=day13[4].filter(x=>x[1]==='transit');
 assert.equal(direct.length,1);
