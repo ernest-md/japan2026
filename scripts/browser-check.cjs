@@ -12,6 +12,22 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '../.qa/node_modul
     await visit('');
     await page.locator('#jd-title').waitFor();
     assert.equal(await page.locator('#jd-day option').count(), 23);
+    assert(await page.locator('.jd-gallery img').count()>0);
+    await page.locator('.jd-gallery img').first().waitFor({state:'visible'});
+    await page.waitForFunction(()=>document.querySelector('.jd-gallery img')?.naturalWidth>0);
+    assert(await page.locator('#jd-map-view .jd-pin').count()>=3);
+    const allPins=await page.locator('#jd-map-view .jd-pin').count();
+    await page.locator('#jd-map-leg').selectOption('0');
+    assert.equal(await page.locator('#jd-map-view .jd-pin').count(),2);
+    assert(allPins>2);
+    const selectedUrl=new URL(await page.locator('#jd-map-open').getAttribute('href'));
+    assert.equal(selectedUrl.hostname,'www.google.com');
+    assert.match(selectedUrl.searchParams.get('origin'),/Kansai/);
+    await page.locator('.jd-photo-button').first().click();
+    assert(await page.locator('#photo-dialog').isVisible());
+    assert.match(await page.locator('#photo-source').getAttribute('href'),/wikimedia/);
+    await page.locator('.close-dialog').click();
+
     await visit('ruta');
     await page.locator('.destination').first().waitFor();
     assert.equal(await page.locator('.destination').count(), 7);
@@ -59,6 +75,8 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '../.qa/node_modul
         await visit('dias/'+date);
         await page.locator('#day-'+date).waitFor();
         assert(await page.locator('a.jd-map').count()>0,date);
+        assert(await page.locator('.jd-gallery img').count()>0,date);
+        assert(await page.locator('#jd-map-view .jd-pin').count()>0,date);
         assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)),date+' at '+width);
       }
     }

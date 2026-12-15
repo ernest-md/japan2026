@@ -40,3 +40,17 @@ for(const [date,title,sleep,region,legs,refs] of days){
   }
 }
 console.log('PASS: all 23 daily routes, overnight bases and mobile-safe Maps URLs.');
+require('../assets/daily-points');
+require('../assets/daily-visual');
+const visual=window.JapanDailyVisual;
+assert.equal(visual.photos.length,days.length);
+for(let i=0;i<days.length;i++){
+  const [date,,,,legs]=days[i];
+  assert(visual.photos[i].length>0,date+' without photos');
+  for(const key of visual.photos[i]) assert(photos[key] && fs.existsSync(photos[key].src),key);
+  for(const [, , raw] of legs)for(const p of raw.split('|')){
+    const pt=visual.coords(p);
+    assert(pt && pt.length===2 && pt.every(Number.isFinite),p);
+  }
+}
+console.log('PASS: each day has locally available photos and all stops have map positions.');

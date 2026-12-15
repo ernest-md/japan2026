@@ -203,3 +203,61 @@ Object.assign(window.PHOTOS, {
   takayama: {src:'assets/photos/takayama.jpg', title:'Barrio de Sanmachi, Takayama', credit:'663highland', license:'CC BY-SA 4.0', source:'https://commons.wikimedia.org/wiki/File:260923_Sanmachi_Takayama_Japan03s3.jpg'},
   shirakawago: {src:'assets/photos/shirakawago.jpg', title:'Shirakawa-go en invierno', credit:'Suicasmo', license:'CC BY-SA 4.0', source:'https://commons.wikimedia.org/wiki/File:Shirakawa-go_20170202.jpg'}
 });
+Object.assign(window.PHOTOS, {
+  "shitennoji": {
+    "src": "assets/photos/shitennoji.jpg",
+    "title": "Shitennō-ji y Abeno Harukas",
+    "source": "https://commons.wikimedia.org/wiki/File:Shitennoji_%26_Abeno_Harukas.jpg",
+    "credit": "名古屋太郎",
+    "license": "CC BY-SA 3.0",
+    "file": "Shitennoji_&_Abeno_Harukas.jpg"
+  },
+  "osakacastle": {
+    "src": "assets/photos/osakacastle.jpg",
+    "title": "Castillo de Osaka",
+    "source": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_03bs3200.jpg",
+    "credit": "663highland",
+    "license": "CC BY 2.5",
+    "file": "Osaka_Castle_03bs3200.jpg"
+  },
+  "hozenji": {
+    "src": "assets/photos/hozenji.jpg",
+    "title": "Templo Hōzenji",
+    "source": "https://commons.wikimedia.org/wiki/File:HouzennjiDVC00213.JPG",
+    "credit": "shouichi",
+    "license": "CC0",
+    "file": "HouzennjiDVC00213.JPG"
+  },
+  "kinkakuji": {
+    "src": "assets/photos/kinkakuji.jpg",
+    "title": "Kinkaku-ji, Pabellón Dorado",
+    "source": "https://commons.wikimedia.org/wiki/File:Golden_Pavilion_Kinkaku-ji_water_mirror_2024.jpg",
+    "credit": "Nacaru",
+    "license": "CC BY-SA 4.0",
+    "file": "Golden_Pavilion_Kinkaku-ji_water_mirror_2024.jpg"
+  },
+  "nishiki": {
+    "src": "assets/photos/nishiki.jpg",
+    "title": "Mercado de Nishiki",
+    "source": "https://commons.wikimedia.org/wiki/File:Nishiki_Ichiba_by_matsuyuki.jpg",
+    "credit": "matsuyuki",
+    "license": "CC BY-SA 2.0",
+    "file": "Nishiki_Ichiba_by_matsuyuki.jpg"
+  },
+  "byodoin": {
+    "src": "assets/photos/byodoin.jpg",
+    "title": "Byōdō-in, Uji",
+    "source": "https://commons.wikimedia.org/wiki/File:Phoenix_Hall%2C_Byodo-in%2C_November_2016_-01.jpg",
+    "credit": "Martin Falbisoner",
+    "license": "CC BY-SA 4.0",
+    "file": "Phoenix_Hall,_Byodo-in,_November_2016_-01.jpg"
+  },
+  "tokyostation": {
+    "src": "assets/photos/tokyostation.jpg",
+    "title": "Estación de Tokio, lado Marunouchi",
+    "source": "https://commons.wikimedia.org/wiki/File:Tokyo-STA_Marunouchi-Entrance_2023.jpg",
+    "credit": "MaedaAkihiko",
+    "license": "CC BY-SA 4.0",
+    "file": "Tokyo-STA_Marunouchi-Entrance_2023.jpg"
+  }
+});

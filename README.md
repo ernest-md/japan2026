@@ -12,7 +12,7 @@ Abre http://localhost:8080. No hay que compilar ni instalar dependencias para ut
 
 - Portada fotográfica y tarjetas de las siete bases.
 - Imágenes locales de Wikimedia Commons, ampliables, con créditos y enlaces a las licencias.
-- Mapa esquemático Leaflet / OpenStreetMap del viaje completo. La vista inicial es Día a día: tramos ordenados con enlaces directos a Google Maps.
+- Mapa esquemático Leaflet / OpenStreetMap del viaje completo. La vista inicial es Día a día: galería de fotos, mapa interactivo con paradas numeradas y tramos que abren directamente en Google Maps.
 - Alternativas en la agenda para las visitas flexibles.
 - Agenda de 23 días: horarios, fotografías, lugares y enlaces a Google Maps.
 - Enlaces entre paradas para consultar los recorridos y transportes reales.

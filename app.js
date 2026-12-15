@@ -10,6 +10,7 @@ const dayPlaces=i=>active.days[i].places;
 const tripPlaceIds=new Set([...active.days.flatMap(day=>day.places),'onepiece']);
 const tripPhotoKeys=new Set([
   ...active.days.map(day=>day.photo),
+  ...JapanDailyVisual.photos.flat(),
   ...window.TRIP_STAYS.map(stay=>stay[7]),
   ...Array.from(tripPlaceIds,id=>P[id][3])
 ]);
@@ -45,7 +46,8 @@ function daysView(part){
   const city=JapanDaily.days[i][2];
   const stayIndex=window.TRIP_STAYS.findIndex(stay=>stay[1]===city);
   const plannedHotel=city && stayIndex>=0 && from.date!=='2027-01-09'?hotelDetails(stayIndex).name:'';
-  return JapanDaily.render(part,{hotel:plannedHotel,note:read(`japan-note-${active.id}-${from.date}`),places:dayPlaces(i).map(id=>`<div><a href="${mapsLink(id)}" target="_blank" rel="noopener">${esc(P[id][0])} ↗</a>${favoriteButton(id)}</div>`).join('')});
+  const photoGallery=JapanDailyVisual.photos[i].map(k=>`<figure>${photoButton(k,'jd-photo-button')}<figcaption>${esc(photo(k).title)}</figcaption></figure>`).join('');
+  return JapanDaily.render(part,{gallery:photoGallery,hotel:plannedHotel,note:read(`japan-note-${active.id}-${from.date}`),places:dayPlaces(i).map(id=>`<div><a href="${mapsLink(id)}" target="_blank" rel="noopener">${esc(P[id][0])} ↗</a>${favoriteButton(id)}</div>`).join('')});
 }
 function applyDayFilters(){const q=($('#search')?.value||'').toLocaleLowerCase();document.querySelectorAll('.day').forEach((el,i)=>{const group=active.days[i].region;el.hidden=!(filter==='all'||filter===group)||!JSON.stringify(active.days[i]).toLocaleLowerCase().includes(q)});$('#no-results').hidden=[...document.querySelectorAll('.day')].some(d=>!d.hidden)}
 function hotelDetails(i){
@@ -63,6 +65,7 @@ function preparations(){const sec=active.sections.find(s=>s.title.includes('RESE
 function favoritesView(){const ids=[...tripPlaceIds].filter(id=>favorites.has(id));return head('ESOS SITIOS QUE NO QUEREMOS PERDERNOS','Nuestro pequeño mapa de deseos.',`<span class="small-label">${ids.length} favoritos · ${[...tripPlaceIds].filter(id=>visited.has(id)).length} lugares visitados</span>`)+(ids.length?`<div class="place-grid">${ids.map(placeCard).join('')}</div>`:`<div class="empty-favorites">${image('fushimi')}<div><h3>El viaje también se elige con el corazón.</h3><p>Pulsa ♡ junto a los lugares de la agenda para reunirlos aquí.</p><a class="button primary" href="#dias">Descubrir nuestros días ↗</a></div></div>`)}
 function docs(){return head('VUESTROS PLANES, NUESTRAS FUENTES','El punto de partida.')+`<div class="panel"><h3>Planning y alojamientos</h3>${window.TRIP_SOURCES.map(file=>`<p class="source"><a href="DOCS/${encodeURIComponent(file)}" download>${esc(file)} ↓</a></p>`).join('')}<p class="muted">Agenda propuesta a partir del planning y el listado de alojamientos. Consultad horarios y reservas con los operadores. El mapa general es esquemático. En Día a día, cada tramo se abre directamente en Google Maps.</p><p>Inspiración: <a href="https://fearthefoca3.github.io/Japon2027/" target="_blank" rel="noopener">Japón 2027 · Cuaderno de ruta ↗</a></p></div><h3 style="margin-top:32px">Fotografías · autoría y licencias</h3><p class="muted">Imágenes de Wikimedia Commons. Pueden mostrar otra estación del año; no representan el tiempo durante vuestro viaje. Cada enlace lleva a la ficha original con autor y condiciones de uso.</p><div class="credits-grid">${Object.entries(photos).filter(([key])=>tripPhotoKeys.has(key)).map(([k,p])=>`<article>${photoButton(k)}<h4>${esc(p.title)}</h4><p>${esc(p.credit||'Consultar autor en la ficha original')}<br>${esc(p.license||'Licencia en la fuente')}</p><a href="${p.source}" target="_blank" rel="noopener">Ficha original y licencia ↗</a></article>`).join('')}</div>`}
 function render(){
+  JapanDailyVisual.destroy();
   if(map){map.remove();map=null;mapLayers=null}
   let [view,part]=location.hash.slice(1).split('/');
   if(view==='mapa'){part=/^\d+$/.test(part||'')?active.days[Number(part)]?.date:part;view='dias'}
@@ -74,6 +77,7 @@ function render(){
   if(stayId)requestAnimationFrame(()=>document.getElementById(stayId)?.scrollIntoView());
   $('#fav-count').textContent=favorites.size;
   if(selected==='ruta')initMap('overview-map',true);
+  if(selected==='dias')JapanDailyVisual.mount(JapanDaily.days[JapanDaily.findIndex(part)][4]);
 }
 function setMapScope(scope){document.querySelectorAll('[data-map-scope]').forEach(b=>b.classList.toggle('active',b.dataset.mapScope===scope));$('#map-route-list').hidden=scope!=='route';$('#map-day-list').hidden=scope!=='day';if(scope==='day')drawDay(Number($('#map-day').value));else{$('#map-title').textContent=active.name;drawRoute()}}
 $('#nav').innerHTML=nav.map(([id,t])=>`<a href="#${id}" data-view="${id}">${t}</a>`).join('');window.addEventListener('hashchange',()=>{render();if(!location.hash.startsWith('#stay-')){document.querySelector('nav').scrollIntoView({block:'start'});if(document.body.dataset.view==='dias')$('#jd-title')?.focus({preventScroll:true})}});
