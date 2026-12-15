@@ -34,7 +34,7 @@ window.JapanDailyVisual = (() => {
     updateLink(first);
     if(!window.L){view.textContent='El mapa no se ha podido cargar. Los recorridos están en Ruta en orden.';return}
     map=L.map(view,{scrollWheelZoom:false,zoomControl:true,attributionControl:true,keyboard:true});
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+    L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{maxZoom:19,maxNativeZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院 · GSI Japón</a>'}).addTo(map);
     const layer=L.featureGroup().addTo(map);
     function draw(){
       if(!map)return;

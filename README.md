@@ -12,7 +12,7 @@ Abre http://localhost:8080. No hay que compilar ni instalar dependencias para ut
 
 - Portada fotográfica y tarjetas de las siete bases.
 - Imágenes locales de Wikimedia Commons, ampliables, con créditos y enlaces a las licencias.
-- Mapa esquemático Leaflet / OpenStreetMap del viaje completo. La vista inicial es Día a día: galería de fotos, mapa interactivo con paradas numeradas y tramos que abren directamente en Google Maps.
+- Mapa esquemático Leaflet / Instituto Geográfico de Japón (GSI) del viaje completo. La vista inicial es Día a día: galería de fotos, mapa interactivo con paradas numeradas y tramos que abren directamente en Google Maps.
 - Alternativas en la agenda para las visitas flexibles.
 - Agenda de 23 días: horarios, fotografías, lugares y enlaces a Google Maps.
 - Enlaces entre paradas para consultar los recorridos y transportes reales.
@@ -33,7 +33,7 @@ La vista Día a día usa `assets/daily-data.js`, preparada con la propuesta de o
 
 En el mapa general las líneas son esquemáticas: no representan trazados de carretera o tren, ni calculan tiempos. Las coordenadas identifican lugares de forma orientativa, no entradas precisas. Google Maps permite consultar el recorrido real. Los alojamientos se muestran por ciudad hasta que se indiquen sus datos.
 
-Las fotos se sirven desde assets/photos y pueden mostrar otra estación del año. Los mapas necesitan conexión para cargar las teselas de OpenStreetMap; las fuentes usan Google Fonts con alternativa del sistema. Los horarios y las reservas proceden de los documentos y deben confirmarse con los operadores.
+Las fotos se sirven desde assets/photos y pueden mostrar otra estación del año. Los mapas necesitan conexión para cargar las teselas del Instituto Geográfico de Japón (GSI); las fuentes usan Google Fonts con alternativa del sistema. Los horarios y las reservas proceden de los documentos y deben confirmarse con los operadores.
 
 ## Verificación
 
