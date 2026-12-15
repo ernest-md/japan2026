@@ -1,11 +1,11 @@
 // Proposed daily priorities, based on the two Word documents in DOCS.
 window.TRIP_SOURCES = ['proposta ordre (1).docx', 'HOTELS.docx'];
 window.TRIP_STAYS = [
-  ['osaka','Osaka','大阪','30 dic — 4 ene',5,'',0,'osaka',34.667,135.501],
+  ['osaka','Osaka','大阪','30 dic — 4 ene y noche del 9 ene',6,'',0,'osaka',34.667,135.501],
   ['kinosaki','Kinosaki Onsen','城崎温泉','4 — 5 ene',1,'Ryokan y onsen previstos',5,'kinosaki',35.626,134.813],
   ['himeji','Himeji','姫路','5 — 6 ene',1,'Con desayuno',6,'himeji',34.839,134.694],
   ['hiroshima','Hiroshima','広島','6 — 8 ene',2,'Con desayuno',7,'miyajima',34.385,132.455],
-  ['kyoto','Kioto','京都','8 — 13 ene',5,'Apartamento',9,'kyoto',35.011,135.768],
+  ['kyoto','Kioto','京都','Noches del 8, 11 y 12 ene; 10 por confirmar',4,'Apartamento · confirmad la noche del día 10',9,'kyoto',35.011,135.768],
   ['takayama','Takayama','高山','13 — 15 ene',2,'',14,'takayama',36.142,137.251],
   ['tokyo','Tokio','東京','15 — 21 ene',6,'Apartamento',16,'tokyo',35.69,139.70]
 ];
@@ -78,7 +78,7 @@ const proposedDays = [
     'Últimas compras cerca del apartamento si el vuelo deja margen. Confirmad el aeropuerto y reservad tiempo para el traslado.']
 ];
 
-const stayByDay = window.TRIP_STAYS.flatMap(stay => Array(stay[4]).fill(stay[1]));
+const stayByDay = ['Osaka','Osaka','Osaka','Osaka','Osaka','Kinosaki Onsen','Himeji','Hiroshima','Hiroshima','Kioto','Osaka','Kioto (por confirmar)','Kioto','Kioto','Takayama','Takayama','Tokio','Tokio','Tokio','Tokio','Tokio','Tokio'];
 window.ITINERARIES = [{
   id: 'final',
   name: 'Itinerario final',

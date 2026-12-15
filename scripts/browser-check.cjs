@@ -1,24 +1,41 @@
-﻿const assert = require('node:assert/strict');
-const { chromium } = require('../.qa/node_modules/playwright');
+const assert = require('node:assert/strict');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '../.qa/node_modules/playwright');
 
 (async () => {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const browser = await chromium.launch({ ...(process.env.CHROMIUM ? {executablePath:process.env.CHROMIUM} : {channel:'chrome'}), headless:true });
   try {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    const visit = view => page.goto('http://localhost:8080/#' + view, { waitUntil: 'domcontentloaded' });
+    const base = process.env.BASE_URL || 'http://localhost:8080/';
+    const visit = view => page.goto(base + (view?'#'+view:''), { waitUntil: 'domcontentloaded' });
+    await visit('');
+    await page.locator('#jd-title').waitFor();
+    assert.equal(await page.locator('#jd-day option').count(), 23);
     await visit('ruta');
     await page.locator('.destination').first().waitFor();
     assert.equal(await page.locator('.destination').count(), 7);
     await visit('dias/2027-01-09');
-    const day = page.locator('#day-2027-01-09[open]');
-    assert.match(await day.innerText(), /Noche en Kioto/);
+    const day = page.locator('#day-2027-01-09');
+    assert.match(await day.locator('.jd-sleep').innerText(), /Osaka/);
+    const routes=await day.locator('a.jd-map').evaluateAll(as=>as.map(a=>a.href));
+    assert.equal(routes.length,5);
+    assert(routes.every(h=>new URL(h).hostname==='www.google.com'));
+    await day.getByText('Notas del día').click();
     await day.locator('textarea').fill('Prueba de persistencia');
     await page.reload({ waitUntil: 'domcontentloaded' });
     assert.equal(await day.locator('textarea').inputValue(), 'Prueba de persistencia');
     await visit('mapa/15');
-    assert.match(await page.locator('#day-map-places').innerText(), /Shirakawa-go/);
+    await page.locator('#jd-title').waitFor();
+    assert.match(await page.locator('#jd-title').innerText(), /Shirakawa-go/);
+    await page.locator('#jd-day').selectOption('2027-01-10');
+    await page.waitForURL('**/#dias/2027-01-10');
+    await page.locator('#day-2027-01-10').waitFor();
+    assert.match(await page.locator('.jd-sleep').innerText(), /por confirmar/);
+    await page.locator('.jd-controls').getByRole('link',{name:/Día siguiente/}).click();
+    await page.waitForURL('**/#dias/2027-01-11');
+    await page.locator('#day-2027-01-11').waitFor();
+    assert.match(await page.locator('#jd-title').innerText(), /Fushimi/);
     await visit('alojamientos');
     assert.equal(await page.locator('.stay').count(), 7);
     await page.locator('a[href="#stay-kyoto"]').click();
@@ -33,7 +50,17 @@ const { chromium } = require('../.qa/node_modules/playwright');
     }
     for (const view of ['ruta', 'mapa', 'dias', 'alojamientos', 'reservas', 'favoritos', 'documentos']) {
       await visit(view);
+      await page.waitForFunction(v=>document.body.dataset.view===(v==='mapa'?'dias':v),view);
       assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), view);
+    }
+    for(const width of [320,1440]){
+      await page.setViewportSize({width,height:844});
+      for(const date of ['2026-12-30','2027-01-05','2027-01-09','2027-01-14','2027-01-15','2027-01-21']){
+        await visit('dias/'+date);
+        await page.locator('#day-'+date).waitFor();
+        assert(await page.locator('a.jd-map').count()>0,date);
+        assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)),date+' at '+width);
+      }
     }
     assert.deepEqual(errors, []);
     console.log('PASS: home, agenda, map, local notes and hotels, downloads and mobile layout.');

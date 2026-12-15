@@ -12,11 +12,11 @@ Abre http://localhost:8080. No hay que compilar ni instalar dependencias para ut
 
 - Portada fotográfica y tarjetas de las siete bases.
 - Imágenes locales de Wikimedia Commons, ampliables, con créditos y enlaces a las licencias.
-- Mapa interactivo Leaflet / OpenStreetMap del viaje completo y de cada día.
+- Mapa esquemático Leaflet / OpenStreetMap del viaje completo. La vista inicial es Día a día: tramos ordenados con enlaces directos a Google Maps.
 - Alternativas en la agenda para las visitas flexibles.
 - Agenda de 23 días: horarios, fotografías, lugares y enlaces a Google Maps.
 - Enlaces entre paradas para consultar los recorridos y transportes reales.
-- Filtros por zona y búsqueda de actividades.
+- Selector de fecha y navegación entre días.
 - Favoritos y lugares visitados.
 - Notas por día.
 - Alojamiento y enlaces de hotel editables.
@@ -27,11 +27,11 @@ Los datos personales se guardan solo en localStorage de este navegador: no se si
 
 ## Actualizar DOCS
 
-La web usa la propuesta de `assets/final-plan.js`, preparada a partir de `DOCS/proposta ordre (1).docx` y `DOCS/HOTELS.docx`. Al cambiar los Word, revisa los días y las estancias en ese archivo y las coordenadas en `assets/places.js`. El generador anterior queda como referencia de las variantes antiguas.
+La vista Día a día usa `assets/daily-data.js`, preparada con la propuesta de orden entregada el 15 de diciembre y guías de Japonismo. `assets/final-plan.js` mantiene los alojamientos y lugares originales. La noche del 10 de enero queda por confirmar.
 
 ## Límites de los mapas
 
-Las líneas son esquemáticas: no representan trazados de carretera o tren, ni calculan tiempos. Las coordenadas identifican lugares de forma orientativa, no entradas precisas. Google Maps permite consultar el recorrido real. Los alojamientos se muestran por ciudad hasta que se indiquen sus datos.
+En el mapa general las líneas son esquemáticas: no representan trazados de carretera o tren, ni calculan tiempos. Las coordenadas identifican lugares de forma orientativa, no entradas precisas. Google Maps permite consultar el recorrido real. Los alojamientos se muestran por ciudad hasta que se indiquen sus datos.
 
 Las fotos se sirven desde assets/photos y pueden mostrar otra estación del año. Los mapas necesitan conexión para cargar las teselas de OpenStreetMap; las fuentes usan Google Fonts con alternativa del sistema. Los horarios y las reservas proceden de los documentos y deben confirmarse con los operadores.
 

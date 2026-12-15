@@ -1,0 +1,49 @@
+
+/* Practical daily agenda. Overview, favourites and accommodation retain their existing layouts. */
+body[data-view="dias"] .hero,body[data-view="dias"] .trip-bar{display:none}
+body[data-view="dias"] #main{padding-top:clamp(18px,4vw,48px)}
+.jd-shell{display:grid;grid-template-columns:minmax(210px,268px) minmax(0,1fr);gap:clamp(24px,5vw,68px);align-items:start}
+.jd-index{position:sticky;top:66px;max-height:calc(100dvh - 82px);overflow:auto;padding-right:10px}
+.jd-index h2,.jd-day h2,.jd-day h3,.jd-day h4{margin:0;color:#242b22;line-height:1.13}
+.jd-index h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+.jd-kicker,.jd-mode{font:700 .72rem/1.35 system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#36574a;margin:0 0 7px}
+.jd-meta{margin:6px 0 14px;color:#535d53;font-size:.94rem}
+.jd-date-links,.jd-legs,.jd-stops{padding:0;list-style:none;margin:0}
+.jd-date-links li+li{margin:4px 0 0}
+.jd-date-links a{display:grid;grid-template-columns:58px 1fr;gap:8px;align-items:center;padding:8px 9px;border-radius:8px;text-decoration:none;color:#2d3d34;font-size:.82rem;min-height:44px}
+.jd-date-links a[aria-current="date"],.jd-date-links a:hover{background:#e2e8de}
+.jd-date-links a[aria-current="date"]{box-shadow:inset 3px 0 #36574a}
+.jd-content{min-width:0;max-width:910px}
+.jd-controls,.jd-bottom{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.jd-controls a,.jd-bottom a,.jd-disabled{display:flex;align-items:center;min-height:44px;font-weight:650;font-size:.85rem;color:#315247;text-decoration:none}
+.jd-disabled{color:#767c75}
+.jd-controls select{width:100%;min-height:44px;border:1px solid #aeb8a9;border-radius:8px;background:#fffefa;color:#293d31;padding:6px;font-size:1rem;text-overflow:ellipsis}
+.jd-day{padding:clamp(15px,3vw,36px);margin-top:14px;border:1px solid #dce1d7;border-radius:17px;background:#fffefa;scroll-margin-top:70px}
+.jd-day h2{font-size:clamp(1.82rem,5vw,3.8rem);text-wrap:balance}
+.jd-day h2:focus{outline:none}
+.jd-sleep{margin:18px 0 24px;padding:12px 14px;border-radius:10px;background:#e8eee4;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 14px}
+.jd-sleep strong{display:block;color:#1f382c;font-size:1.06rem}
+.jd-sleep a,.jd-extras a,.jd-stops a{color:#244e42;text-underline-offset:3px}
+.jd-sleep a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:.88rem}
+.jd-warning{border-inline-start:4px solid #ae7543;background:#fbefe0;border-radius:5px;padding:10px 12px;color:#5e3a23;margin:0 0 20px}
+.jd-day h3{font-size:1.65rem}
+.jd-leg{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:12px;border-top:1px solid #e3e7df;padding:14px 0}
+.jd-order{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#eef1e8;color:#37594b;font:700 .75rem system-ui,sans-serif}
+.jd-day h4{font-size:1.23rem;letter-spacing:normal}
+.jd-stops{display:flex;gap:0 8px;flex-wrap:wrap;margin:5px 0}
+.jd-stops li+li:before{content:'→';padding-right:7px;color:#647269}
+.jd-stops a{display:inline-flex;min-height:32px;align-items:center;gap:3px;text-decoration:underline;font-size:.94rem}
+.jd-stops a span{font-size:.76em}
+.jd-tip{color:#3f4a43;margin:6px 0 9px}
+.jd-map{display:inline-flex;align-items:center;gap:8px;background:#345749;color:white;text-decoration:none;padding:8px 13px;border-radius:8px;min-height:44px;font-weight:650;font-size:.9rem}
+.jd-map:hover{background:#224238}
+.jd-extras details{border-top:1px solid #e3e7df;padding:8px 0}
+.jd-extras summary{min-height:38px;cursor:pointer;font-weight:700;color:#354b3b}
+.jd-extras summary span{color:#59645b;font-weight:400;font-size:.8rem;margin-left:6px}
+.jd-extras ul{padding-left:20px;margin-top:3px}
+.jd-extras textarea{width:100%;min-height:100px;padding:9px;font:inherit;border:1px solid #aeb8a9;border-radius:8px}
+.jd-bottom{border-top:1px solid #e3e7df;margin-top:8px;padding-top:10px}
+.jd-bottom .button{justify-self:center;white-space:normal;text-align:center}
+@media(max-width:770px){.jd-shell{display:block}.jd-index{display:none}.jd-content{max-width:none}}
+@media(max-width:390px){.jd-controls,.jd-bottom{gap:5px}.jd-controls a,.jd-bottom a,.jd-disabled{font-size:.74rem}.jd-leg{gap:7px}.jd-order{width:26px;height:26px}.jd-bottom .button{padding-inline:7px}}
+.jd-hotel{display:block;color:#46584d;font-size:.92rem;margin-top:3px}

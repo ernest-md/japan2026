@@ -9,7 +9,7 @@ assert.equal(plan.days[0].date, '2026-12-30');
 assert.equal(plan.days.at(-1).date, '2027-01-21');
 assert.equal(stays.length, 7);
 assert.equal(stays.reduce((sum, stay) => sum + stay[4], 0), 22);
-assert.match(plan.days.find(day => day.date === '2027-01-09').lines.at(-1), /Kioto/);
+assert.match(plan.days.find(day => day.date === '2027-01-09').lines.at(-1), /Osaka/);
 for (const source of sources) assert(fs.existsSync('DOCS/' + source), source);
 for (const day of plan.days) {
   assert(!day.photo || photos[day.photo], day.date);
@@ -17,3 +17,26 @@ for (const day of plan.days) {
 }
 for (const photo of Object.values(photos)) assert(fs.existsSync(photo.src) && photo.credit && photo.license);
 console.log('PASS: itinerary, stays, source documents, map points and photo references.');
+require('../assets/daily-data');
+require('../assets/daily');
+const {days,maps} = window.JapanDaily;
+assert.deepEqual(days.map(d=>d[0]), plan.days.map(d=>d.date));
+assert.equal(days.filter(d=>d[2]).length,22);
+assert.match(days.find(d=>d[0]==='2027-01-10')[2],/por confirmar/);
+assert.equal(days.find(d=>d[0]==='2027-01-15')[2],'Tokio');
+assert(!JSON.stringify(days).includes('PokéPark'));
+for(const [date,title,sleep,region,legs,refs] of days){
+  assert(legs.length > 0 && refs.length > 0,date);
+  for(const [label,mode,list] of legs){
+    const stops=list.split('|');
+    const u=new URL(maps(mode,stops));
+    assert.equal(u.host,'www.google.com',label);
+    assert.equal(u.searchParams.get('api'),'1',label);
+    if(mode==='place'){assert(u.searchParams.get('query'));continue}
+    assert(u.searchParams.get('destination'),label);
+    assert.equal(u.searchParams.get('travelmode'),mode,label);
+    assert((u.searchParams.get('waypoints')||'').split('|').length<=3,label);
+    assert(mode!=='transit'||stops.length<=2,label);
+  }
+}
+console.log('PASS: all 23 daily routes, overnight bases and mobile-safe Maps URLs.');
