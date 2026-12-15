@@ -31,9 +31,18 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '../.qa/node_modul
     await visit('ruta');
     await page.locator('.destination').first().waitFor();
     assert.equal(await page.locator('.destination').count(), 7);
+    assert.match(await page.locator('.destination').filter({hasText:'30 dic — 4 ene'}).innerText(),/no está confirmado para el día 9/);
+    const overviews=await page.evaluate(()=>window.ITINERARIES[0].days.filter(d=>['2027-01-09','2027-01-10'].includes(d.date)));
+    assert.match(overviews[0].lines.join(' '),/Noche en Osaka/);
+    assert.doesNotMatch(overviews[0].lines.join(' '),/noche es en Kioto/i);
+    assert.match(overviews[1].lines.join(' '),/Noche en Kioto \(por confirmar\)/);
     await visit('dias/2027-01-09');
     const day = page.locator('#day-2027-01-09');
     assert.match(await day.locator('.jd-sleep').innerText(), /Osaka/);
+    assert.equal(await day.locator('.jd-hotel').count(),0);
+    await visit('dias/2027-01-10');
+    assert.match(await page.locator('#day-2027-01-10 .jd-sleep').innerText(),/por confirmar/i);
+    await visit('dias/2027-01-09');
     const routes=await day.locator('.jd-leg a.jd-map').evaluateAll(as=>as.map(a=>a.href));
     assert.equal(routes.length,5);
     assert(routes.every(h=>new URL(h).hostname==='www.google.com'));

@@ -1,7 +1,7 @@
 // Proposed daily priorities, based on the two Word documents in DOCS.
 window.TRIP_SOURCES = ['proposta ordre (1).docx', 'HOTELS.docx'];
 window.TRIP_STAYS = [
-  ['osaka','Osaka','大阪','30 dic — 4 ene y noche del 9 ene',6,'',0,'osaka',34.667,135.501],
+  ['osaka','Osaka','大阪','30 dic — 4 ene y noche del 9 ene',6,'El hotel de la primera estancia no está confirmado para el día 9.',0,'osaka',34.667,135.501],
   ['kinosaki','Kinosaki Onsen','城崎温泉','4 — 5 ene',1,'Ryokan y onsen previstos',5,'kinosaki',35.626,134.813],
   ['himeji','Himeji','姫路','5 — 6 ene',1,'Con desayuno',6,'himeji',34.839,134.694],
   ['hiroshima','Hiroshima','広島','6 — 8 ene',2,'Con desayuno',7,'miyajima',34.385,132.455],
@@ -46,12 +46,12 @@ const proposedDays = [
     'Tren y ferry. Priorizad Itsukushima, el torii y Daishō-in. Ajustad el orden a la marea si queréis verlo con agua.'],
   ['Hiroshima → Kioto','west','miyajima','peacepark dome museum kyotostation',
     'Parque de la Paz, cúpula y museo. Dejad margen para recoger el equipaje y tomar el tren a Kioto.'],
-  ['Uji y Nara desde Kioto','kyoto','nara','uji narapark todai kasuga',
+  ['Kioto → Uji y Nara → Osaka','kyoto','nara','uji narapark todai kasuga',
     'Uji a primera hora. En Nara, priorizad Tōdai-ji, el parque y Kasuga Taisha.',
-    'Tenjinbashi-suji en Osaka queda como desvío opcional. En ambos casos, la noche es en Kioto.'],
+    'Confirmad el alojamiento en Osaka. El paseo por Tenjinbashi-suji es opcional.'],
   ['Kioto · Templos del noroeste','kyoto','kyoto','kinkaku ryoanji ninnaji kitano nijo',
     'Kinkaku-ji, Ryōan-ji y Ninna-ji. Si queda tiempo, Kitano Tenmangū y Kamishichiken.',
-    'Elegid Nijō o el Palacio Imperial como extra. Kinkaku-ji puede pasar al día 12 si el 10 se complica.'],
+    'Volved de Osaka a Kioto. Elegid Nijō o el Palacio Imperial si queda tiempo.'],
   ['Kioto · Fushimi, kimono y té','kyoto','fushimi','fushimi tofuku nishiki pontocho',
     'Fushimi Inari temprano. Tōfuku-ji si encaja antes del kimono y la ceremonia del té.',
     'Nishiki y Pontochō después. Higashiyama norte queda como paseo opcional según la hora de la reserva.'],
