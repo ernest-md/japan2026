@@ -1,11 +1,11 @@
-// Proposed daily priorities, based on the two Word documents in DOCS.
-window.TRIP_SOURCES = ['proposta ordre (1).docx', 'HOTELS.docx'];
+// Daily priorities and planned stays based on the current trip proposal.
+window.TRIP_SOURCES = ['Proposta ordre', 'HOTELS.docx'];
 window.TRIP_STAYS = [
-  ['osaka','Osaka','大阪','30 dic — 4 ene y noche del 9 ene',6,'El hotel de la primera estancia no está confirmado para el día 9.',0,'osaka',34.667,135.501],
+  ['osaka','Osaka','大阪','30 dic — 4 ene',5,'Primera base del viaje.',0,'osaka',34.667,135.501],
   ['kinosaki','Kinosaki Onsen','城崎温泉','4 — 5 ene',1,'Ryokan y onsen previstos',5,'kinosaki',35.626,134.813],
   ['himeji','Himeji','姫路','5 — 6 ene',1,'Con desayuno',6,'himeji',34.839,134.694],
   ['hiroshima','Hiroshima','広島','6 — 8 ene',2,'Con desayuno',7,'miyajima',34.385,132.455],
-  ['kyoto','Kioto','京都','Noches del 8, 11 y 12 ene; 10 por confirmar',4,'Apartamento · confirmad la noche del día 10',9,'kyoto',35.011,135.768],
+  ['kyoto','Kioto','京都','Noches del 8, 9, 11 y 12 ene; 10 por confirmar',5,'Kioto es la base prevista del 8 al 12. La noche del 10 aún no está indicada en la propuesta.',9,'kyoto',35.011,135.768],
   ['takayama','Takayama','高山','13 — 15 ene',2,'',14,'takayama',36.142,137.251],
   ['tokyo','Tokio','東京','15 — 21 ene',6,'Apartamento',16,'tokyo',35.69,139.70]
 ];
@@ -46,12 +46,12 @@ const proposedDays = [
     'Tren y ferry. Priorizad Itsukushima, el torii y Daishō-in. Ajustad el orden a la marea si queréis verlo con agua.'],
   ['Hiroshima → Kioto','west','miyajima','peacepark dome museum kyotostation',
     'Parque de la Paz, cúpula y museo. Dejad margen para recoger el equipaje y tomar el tren a Kioto.'],
-  ['Kioto → Uji y Nara → Osaka','kyoto','nara','uji narapark todai kasuga',
+  ['Kioto → Uji y Nara → Kioto','kyoto','nara','uji narapark todai kasuga',
     'Uji a primera hora. En Nara, priorizad Tōdai-ji, el parque y Kasuga Taisha.',
-    'Confirmad el alojamiento en Osaka. El paseo por Tenjinbashi-suji es opcional.'],
+    'Regresad en tren desde JR Nara; tarde y noche en Kioto.'],
   ['Kioto · Templos del noroeste','kyoto','kyoto','kinkaku ryoanji ninnaji kitano nijo',
     'Kinkaku-ji, Ryōan-ji y Ninna-ji. Si queda tiempo, Kitano Tenmangū y Kamishichiken.',
-    'Volved de Osaka a Kioto. Elegid Nijō o el Palacio Imperial si queda tiempo.'],
+    'Salid desde Kioto. Elegid Nijō o el Palacio Imperial si queda tiempo.'],
   ['Kioto · Fushimi, kimono y té','kyoto','fushimi','fushimi tofuku nishiki pontocho',
     'Fushimi Inari temprano. Tōfuku-ji si encaja antes del kimono y la ceremonia del té.',
     'Nishiki y Pontochō después. Higashiyama norte queda como paseo opcional según la hora de la reserva.'],
@@ -78,7 +78,7 @@ const proposedDays = [
     'Últimas compras cerca del apartamento si el vuelo deja margen. Confirmad el aeropuerto y reservad tiempo para el traslado.']
 ];
 
-const stayByDay = ['Osaka','Osaka','Osaka','Osaka','Osaka','Kinosaki Onsen','Himeji','Hiroshima','Hiroshima','Kioto','Osaka','Kioto (por confirmar)','Kioto','Kioto','Takayama','Takayama','Tokio','Tokio','Tokio','Tokio','Tokio','Tokio'];
+const stayByDay = ['Osaka','Osaka','Osaka','Osaka','Osaka','Kinosaki Onsen','Himeji','Hiroshima','Hiroshima','Kioto','Kioto','Kioto (por confirmar)','Kioto','Kioto','Takayama','Takayama','Tokio','Tokio','Tokio','Tokio','Tokio','Tokio',''];
 window.ITINERARIES = [{
   id: 'final',
   name: 'Itinerario final',

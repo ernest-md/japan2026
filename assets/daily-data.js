@@ -1,4 +1,4 @@
-/* Día a día según proposta ordre (2).docx. Las ciudades son el plan, no reservas verificadas. */
+/* Día a día según la propuesta de orden vigente. Las ciudades son el plan, no reservas verificadas. */
 window.JAPAN_DAILY = [
   [
     "2026-12-30",
@@ -326,8 +326,8 @@ window.JAPAN_DAILY = [
   ],
   [
     "2027-01-09",
-    "Uji, Nara y noche en Osaka",
-    "Osaka",
+    "Uji, Nara y vuelta a Kioto",
+    "Kioto",
     "kyoto",
     [
       [
@@ -353,10 +353,10 @@ window.JAPAN_DAILY = [
         "Si vais justos, conservad Tōdai-ji y el parque; el interior de Kasuga Taisha tiene horario propio."
       ],
       [
-        "Tarde en Osaka",
+        "Vuelta a Kioto",
         "transit",
-        "Kintetsu Nara Station, Nara|Tenjinbashi-suji Shopping Street 2-chome, Osaka",
-        "La propuesta marca noche en Osaka, aunque el día anterior termina en Kioto. Tenjinbashi-suji queda también el 1 de enero."
+        "JR Nara Station, Nara|Kyoto Station, Kyoto",
+        "Volved en la línea JR Nara. La tarde y la noche son en Kioto; Tenjinbashi-suji está en Osaka y queda en la ruta del 1 de enero."
       ]
     ],
     [
@@ -378,10 +378,10 @@ window.JAPAN_DAILY = [
     "kyoto",
     [
       [
-        "Ida a Kioto",
+        "Desde Kioto · al noroeste",
         "transit",
-        "Osaka Station, Osaka|Kinkakuji Temple, Kyoto",
-        "Salid pronto desde Osaka si mantenéis esa noche; el noroeste y los interiores del centro no siempre caben en el mismo día."
+        "Nijo Station, Kyoto|Kinkakuji Temple, Kyoto",
+        "Salid desde Kioto en transporte urbano. El noroeste y los interiores del centro no siempre caben en el mismo día."
       ],
       [
         "Mañana · templos",

@@ -11,7 +11,7 @@ window.JapanLogistics=(()=>{
     '2027-01-06':[['Traslado','Himeji Station → Hiroshima Station','Sanyō Shinkansen; consultad el tren y el asiento antes de salir del castillo.',j]],
     '2027-01-07':[['Traslado','Hiroshima → Miyajima','JR hasta Miyajimaguchi y luego ferry JR. La tasa de acceso a la isla va aparte si usáis el pase regional.',j]],
     '2027-01-08':[['Traslado','Hiroshima → Shin-Osaka → Kioto','Con el pase regional, Shinkansen hasta Shin-Osaka y cambio a JR Kyoto Line. El pase no cubre el Tōkaidō Shinkansen hasta Kioto.',j]],
-    '2027-01-09':[['Traslado','Kioto → JR Uji → JR Nara → Osaka','Buscad JR Uji y JR Nara en la ida; para la salida hacia Osaka la propuesta parte de Kintetsu Nara. Son estaciones distintas.']],
+    '2027-01-09':[['Traslado','Kioto → JR Uji → JR Nara → Kioto','Haced los tres tramos en la línea JR Nara. A la vuelta, salid de JR Nara (no Kintetsu Nara). El pase del 4 al 8 ya no está activo; pagad el trayecto con ICOCA o billete normal.']],
     '2027-01-10':[['Confirmar','Noche del 10 de enero','El documento no indica dónde dormís. Kioto es la base sugerida.']],
     '2027-01-11':[['Confirmar','Kimono y ceremonia del té','Comprobad la ubicación del local, la hora y si el kimono está incluido antes de ordenar las paradas.']],
     '2027-01-13':[
