@@ -21,3 +21,25 @@
 @media(max-width:440px){.jp-quick-top a{margin-top:2px}.jp-logistics li{flex-wrap:wrap}.jp-logistics li p{flex-basis:100%}.jp-soft{padding-inline:7px}}
 .jp-logistics .jp-check{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:.84rem;color:#32454e}
 .jp-logistics .jp-check input{width:17px;height:17px;accent-color:#345749}
+
+/* Practical trip navigation and ticket checklist. */
+.topbar{height:56px}.trip-nav .wrap{gap:clamp(12px,4vw,36px)}.trip-nav a{min-height:44px;padding:12px 0 9px}
+.jp-tickets{display:grid;gap:14px}.jp-ticket-lead{font-size:clamp(15px,2.4vw,18px);max-width:65ch;margin:0}
+.jp-ticket-summary{background:#e8eee4;border:1px solid #d5dfd1;border-radius:12px;padding:14px 16px}
+.jp-ticket-summary h3,.jp-ticket-summary p{margin:0}.jp-ticket-summary p+p{margin-top:5px}
+.jp-ticket-summary a,.jp-ticket-cards a,.jp-ticket-info a{text-underline-offset:3px}
+.jp-ticket-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;margin:0;list-style:none}
+.jp-ticket-grid>li{min-width:0;background:var(--sheet);border:1px solid var(--rule);border-radius:11px;padding:13px 15px}
+.jp-ticket-grid>li h4{font-size:15px;line-height:1.35;margin:5px 0}.jp-ticket-grid>li p{margin:0 0 6px}
+.jp-ticket-grid>li[data-bought="true"]{border-color:#aabcad;background:#f1f6ef}
+.jp-ticket-meta{font-size:.77rem;font-weight:700;color:#584e3d}
+.jp-ticket-check{display:inline-flex;min-height:44px;align-items:center;gap:8px;font-size:.88rem}
+.jp-ticket-check input{width:18px;height:18px;accent-color:var(--green)}
+.jp-ticket-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 10px}
+.jp-ticket-foot .jp-soft{min-height:40px}
+.jp-ticket-cards h3,.jp-ticket-info h3{margin:0 0 5px}
+.jp-ticket-status{margin:0 0 8px;color:#425b4e;font-size:.85rem}
+.jp-ticket-info,.jp-other{background:#fffefa;border:1px solid var(--rule);border-radius:11px;padding:12px 15px}
+.jp-ticket-info summary,.jp-other summary{font-weight:700;padding:5px 0;cursor:pointer}
+.jp-other{margin-top:17px}
+@media(max-width:640px){.jp-ticket-grid{grid-template-columns:1fr}.trip-nav a{font-size:11px}}

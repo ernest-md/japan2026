@@ -43,7 +43,7 @@ window.JapanLogisticsUI=(()=>{
     if(!rows?.length)return '';
     return '<section class="jp-logistics" aria-labelledby="jp-logistics-title"><h3 id="jp-logistics-title">Traslados y reservas</h3><ul>'+
       rows.map(([kind,title,help,url])=>'<li><span class="jp-pill" data-kind="'+kind+'">'+kind+'</span><div><strong>'+esc(title)+'</strong><p>'+esc(help)+source(url)+'</p>'+(kind==='Confirmar'?label(day,title):'')+'</div></li>').join('')+
-      '</ul><a href="#reservas">Ver todos los pendientes ↗</a></section>';
+      '</ul><a href="#billetes">Ver pases y billetes ↗</a></section>';
   }
   function pending(){
     return '<section class="jp-logistics jp-pending" aria-labelledby="jp-pending-title"><p class="jd-kicker">POR FECHA</p><h3 id="jp-pending-title">Qué queda por comprobar</h3><p class="jd-meta">Puedes marcar lo que hayas revisado. La web no comprueba tus reservas y las marcas solo se guardan en este navegador.</p><ul>'+
